@@ -2,9 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Storage;
-use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class LandingController extends Controller
 {
@@ -15,8 +13,14 @@ class LandingController extends Controller
         ]);
     }
 
-    public function download(): StreamedResponse|RedirectResponse
+    public function download()
     {
+        // Utama: arahkan ke APK di GitHub Release.
+        if ($url = config('cekapd.apk_url')) {
+            return redirect()->away($url);
+        }
+
+        // Cadangan: layani berkas dari storage server.
         $file = config('cekapd.apk_file');
         $disk = Storage::disk('local');
 

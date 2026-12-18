@@ -2,12 +2,18 @@
 
 return [
     'name'        => 'CekAPD',
-    'version'     => env('CEKAPD_VERSION', '2.4.0'),
-    'size'        => env('CEKAPD_SIZE', '28.4 MB'),
+    'version'     => env('CEKAPD_VERSION', '1.0.3'),
+
+    // Ukuran APK (lihat di halaman GitHub Release). Kosongkan jika tidak ingin ditampilkan.
+    'size'        => env('CEKAPD_SIZE', '90.6 MB'),
     'min_android' => env('CEKAPD_MIN_ANDROID', '8.0'),
 
-    // Lokasi APK di storage/app/private (disk "local")
-    'apk_file'    => env('CEKAPD_APK', 'apk/CekAPD-v2.4.0.apk'),
+    // APK dihosting di GitHub Release. Link "latest" selalu mengarah ke rilis terbaru,
+    // ganti link ini setiap ada rilis baru (nama file memuat versi).
+    'apk_url'     => env('CEKAPD_APK_URL', 'https://github.com/marisash17/Project_apdeteksi_2/releases/download/v1.0.3/APDeteksi-v1.0.3.apk'),
+
+    // Cadangan: jika apk_url dikosongkan, APK diambil dari storage/app/private (disk "local")
+    'apk_file'    => env('CEKAPD_APK', 'apk/cekapd.apk'),
 
     // Gambar contoh deteksi di mockup ponsel (path relatif terhadap folder public/)
     // Taruh file Anda di: public/images/hero-apd.jpg
